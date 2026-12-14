@@ -1,26 +1,124 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ivory: #f5f2ea;
+  --ink: #242424;
+  --vermilion: #e64b35;
+  --muted: #6e6a62;
+  --line: rgba(36, 36, 36, 0.16);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--ivory);
+  --color-ink: var(--ink);
+  --color-vermilion: var(--vermilion);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: var(--font-grotesk), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  background: var(--ivory);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-grotesk), "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+::selection {
+  background: var(--vermilion);
+  color: var(--ivory);
+}
+
+:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 3px;
+}
+
+.section-border {
+  border-top: 4px solid var(--ink);
+}
+
+.page-gutter {
+  width: min(100% - 2.5rem, 1180px);
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .page-gutter {
+    width: min(100% - 5rem, 1240px);
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 80;
+  transform: translateY(-160%);
+  background: var(--ink);
+  color: var(--ivory);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-line {
+  animation: rise 0.9s ease both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-wait {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  .reveal-show {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-line {
+    animation: none;
+  }
+}
+
+@media print {
+  body:has(.resume-sheet) {
+    background: #fff !important;
+  }
+
+  .resume-toolbar {
+    display: none !important;
+  }
 }
