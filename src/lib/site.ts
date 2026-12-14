@@ -105,7 +105,7 @@ export const experience: ExperienceItem[] = [
     organization: "Client: Uttam Ghosh",
     mode: "Remote",
     location: "Client project",
-    // period: "July 2026 – August 2026",
+    period: "July 2026 – August 2026",
     responsibilities: [
       "Designed and developed a responsive portfolio website for illustrator Uttam Ghosh.",
       "Implemented responsive layouts and presented portfolio content across desktop and mobile devices.",
