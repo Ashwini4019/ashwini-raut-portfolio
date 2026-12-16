@@ -1,12 +1,17 @@
-import { buildResumePdf } from "@/lib/resume-pdf";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { resumeDownloadName } from "@/lib/site";
 
-export function GET() {
-  const pdf = buildResumePdf();
+const resumeFile = path.join(process.cwd(), "src", "assets", "Ashwini Raut Frontend Engineer.pdf");
 
-  return new Response(Buffer.from(pdf), {
+export async function GET() {
+  const pdf = await readFile(resumeFile);
+  const encodedName = encodeURIComponent(resumeDownloadName);
+
+  return new Response(pdf, {
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": 'attachment; filename="Ashwini-Raut-Resume.pdf"',
+      "Content-Disposition": `attachment; filename="${resumeDownloadName}"; filename*=UTF-8''${encodedName}`,
       "Cache-Control": "public, max-age=86400",
       "X-Content-Type-Options": "nosniff",
     },

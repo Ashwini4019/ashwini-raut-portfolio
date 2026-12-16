@@ -2,7 +2,7 @@
 
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
-import { navLinks, resumeDownloadPath } from "@/lib/site";
+import { navLinks, resumeDownloadName, resumeDownloadPath } from "@/lib/site";
 
 const sectionLinks = navLinks.filter((link) => link.id !== "home");
 
@@ -93,7 +93,7 @@ export function Navbar() {
             </p>
             <a
               href={resumeDownloadPath}
-              download="Ashwini-Raut-Resume.pdf"
+              download={resumeDownloadName}
               className="hidden items-center gap-1.5 bg-ink px-3 py-2 text-[11px] tracking-[0.14em] text-ivory uppercase lg:inline-flex"
             >
               Résumé
@@ -142,7 +142,7 @@ export function Navbar() {
               <span className="size-1.5 rounded-full bg-[#2f9e44]" aria-hidden="true" />
               Available
             </p>
-            <a href={resumeDownloadPath} download="Ashwini-Raut-Resume.pdf" onClick={() => setOpen(false)}>
+            <a href={resumeDownloadPath} download={resumeDownloadName} onClick={() => setOpen(false)}>
               Résumé
             </a>
           </div>

@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  outputFileTracingIncludes: {
+    "/resume/pdf": ["./src/assets/Ashwini Raut Frontend Engineer.pdf"],
+  },
   images: {
     dangerouslyAllowSVG: true,
     contentDispositionType: "attachment",

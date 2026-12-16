@@ -26,6 +26,7 @@ export const typingTitles = [
 export const featuredStack = ["React.js", "Next.js", "TypeScript", "Tailwind CSS"] as const;
 
 export const resumeDownloadPath = "/resume/pdf";
+export const resumeDownloadName = "Ashwini Raut Frontend Engineer.pdf";
 export const resumeViewPath = "/resume";
 
 export const navLinks = [

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Download } from "lucide-react";
-import { education, experience, profile, resumeDownloadPath, resumeSummary, skillGroups } from "@/lib/site";
+import { education, experience, profile, resumeDownloadName, resumeDownloadPath, resumeSummary, skillGroups } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Resume",
@@ -18,7 +18,7 @@ export default function ResumePage() {
         </Link>
         <a
           href={resumeDownloadPath}
-          download="Ashwini-Raut-Resume.pdf"
+          download={resumeDownloadName}
           className="inline-flex items-center gap-2 bg-ink px-3.5 py-2 text-sm font-medium text-ivory"
         >
           <Download className="size-4" aria-hidden="true" />

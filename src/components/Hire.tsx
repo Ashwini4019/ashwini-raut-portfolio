@@ -1,4 +1,4 @@
-import { hirePoints, profile, resumeDownloadPath } from "@/lib/site";
+import { hirePoints, profile, resumeDownloadName, resumeDownloadPath } from "@/lib/site";
 
 export function Hire() {
   return (
@@ -41,7 +41,7 @@ export function Hire() {
           </a>
           <a
             href={resumeDownloadPath}
-            download="Ashwini-Raut-Resume.pdf"
+            download={resumeDownloadName}
             className="text-sm tracking-[0.14em] text-ink uppercase underline decoration-transparent underline-offset-4 hover:decoration-vermilion"
           >
             Download résumé

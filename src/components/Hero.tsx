@@ -1,7 +1,7 @@
 import { ArrowUpRight, Download } from "lucide-react";
 import Image from "next/image";
 import portrait from "@/assets/PROFESSIONAL PICTURE.jpeg";
-import { profile, resumeDownloadPath } from "@/lib/site";
+import { profile, resumeDownloadName, resumeDownloadPath } from "@/lib/site";
 
 const disciplines = ["React.js", "Next.js", "TypeScript"] as const;
 
@@ -51,7 +51,7 @@ export function Hero() {
             </a>
             <a
               href={resumeDownloadPath}
-              download="Ashwini-Raut-Resume.pdf"
+              download={resumeDownloadName}
               className="inline-flex h-11 items-center gap-2 border border-ink bg-ivory px-5 text-[12px] tracking-[0.14em] text-ink uppercase"
             >
               <Download className="size-4" aria-hidden="true" />
