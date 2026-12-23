@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
-    "/resume/pdf": ["./src/assets/Ashwini Raut Frontend Engineer.pdf"],
+    "/resume/pdf": ["./src/assets/Ashwini Raut FrontEnd Engineer QA.pdf"],
   },
   images: {
     dangerouslyAllowSVG: true,
